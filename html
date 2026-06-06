@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Email Personalizado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+
+    #email {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gerador de Email</h1>
+
+  <!-- Nome digitado -->
+  <input type="text" id="nome" placeholder="Digite seu nome">
+
+  <!-- Sobrenome digitado -->
+  <input type="text" id="sobrenome" placeholder="Digite seu sobrenome">
+
+  <br>
+
+  <button onclick="gerarEmail()">Gerar Email</button>
+
+  <div id="email"></div>
+
+  <script>
+    const dominios = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com"];
+
+    function gerarEmail() {
+      let nome = document.getElementById("nome").value.trim().toLowerCase();
+      let sobrenome = document.getElementById("sobrenome").value.trim().toLowerCase();
+
+      if (nome === "" || sobrenome === "") {
+        document.getElementById("email").innerText = "Digite nome e sobrenome!";
+        return;
+      }
+
+      const numero = Math.floor(Math.random() * 999);
+      const dominio = dominios[Math.floor(Math.random() * dominios.length)];
+
+      const email = `${nome}.${sobrenome}${numero}@${dominio}`;
+
+      document.getElementById("email").innerText = email;
+    }
+  </script>
+
+</body>
+</html>
